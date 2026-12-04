@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-cream: #F8F5EF;
+    --text-forest: #243629;
+    --text-muted: #55655B;
+    --border-hairline: #E5DFD5;
+    --accent-gold: #8A6F3B;
+  }
+
+  body {
+    background-color: var(--bg-cream);
+    color: var(--text-forest);
+    font-family: 'Source Sans 3', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+/* Custom Wedding Animations */
+@keyframes drawStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ringSlideLeft {
+  0% {
+    transform: translateX(-40px) scale(0.9);
+    opacity: 0;
+  }
+  60% {
+    transform: translateX(6px) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes ringSlideRight {
+  0% {
+    transform: translateX(40px) scale(0.9);
+    opacity: 0;
+  }
+  60% {
+    transform: translateX(-6px) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes goldenShine {
+  0% {
+    box-shadow: 0 0 0 rgba(212, 178, 111, 0);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(212, 178, 111, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 8px rgba(212, 178, 111, 0.2);
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-20px) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(105vh) translateX(60px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.animate-ring-left {
+  animation: ringSlideLeft 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.animate-ring-right {
+  animation: ringSlideRight 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.animate-golden-shine {
+  animation: goldenShine 1.8s ease-in-out infinite alternate;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F8F5EF;
+}
+::-webkit-scrollbar-thumb {
+  background: #D8D2C5;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B8B0A2;
+}
